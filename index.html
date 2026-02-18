@@ -7,11 +7,33 @@
   <meta name="description" content="How Sanofi's Global Translational Medicine team achieved 80% time reduction in benefit-risk assessment using ArcaScience's AI platform.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ArcaScience — Sanofi Case Study | AI-Powered Benefit-Risk Assessment">
+  <meta property="og:description" content="How Sanofi's Global Translational Medicine team achieved 80% time reduction in benefit-risk assessment using ArcaScience's AI platform.">
+  <meta property="og:site_name" content="ArcaScience">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ArcaScience — Sanofi Case Study | AI-Powered Benefit-Risk Assessment">
+  <meta name="twitter:description" content="How Sanofi achieved 80% time reduction in benefit-risk assessment using AI.">
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "AI-Powered Benefit-Risk Assessment Platform — Sanofi Case Study",
+    "description": "How Sanofi's Global Translational Medicine team achieved 80% time reduction in benefit-risk assessment using ArcaScience's AI platform.",
+    "author": { "@type": "Organization", "name": "ArcaScience" },
+    "publisher": { "@type": "Organization", "name": "ArcaScience" },
+    "about": { "@type": "Organization", "name": "Sanofi" }
+  }
+  </script>
+  <noscript><style>.fade-in { opacity: 1 !important; transform: none !important; }</style></noscript>
   <style>
     /* ===== RESET & BASE ===== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; font-size: 16px; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       color: #E0E6ED;
@@ -23,6 +45,12 @@
     }
     img { max-width: 100%; display: block; }
     a { color: inherit; text-decoration: none; }
+    /* Focus styles for keyboard navigation */
+    a:focus-visible, button:focus-visible, .nav-cta:focus-visible, .cta-btn:focus-visible {
+      outline: 2px solid #0066FF;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
 
     /* ===== UTILITIES ===== */
     .container {
@@ -32,13 +60,13 @@
     }
     .section-label {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.6875rem;
       font-weight: 700;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      padding: 6px 16px;
+      padding: 7px 18px;
       border-radius: 100px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
     .label-problem { background: rgba(255, 152, 56, 0.15); color: #FF9838; }
     .label-solution { background: rgba(0, 102, 255, 0.15); color: #0066FF; }
@@ -59,6 +87,7 @@
     .fade-in-delay-2 { transition-delay: 0.2s; }
     .fade-in-delay-3 { transition-delay: 0.3s; }
     .fade-in-delay-4 { transition-delay: 0.4s; }
+    .fade-in-delay-5 { transition-delay: 0.5s; }
 
     /* ===== NAVIGATION ===== */
     .nav {
@@ -96,18 +125,21 @@
       border-radius: 8px;
       background: #0066FF;
       color: #fff;
-      transition: background 0.2s, transform 0.2s;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
       cursor: pointer;
       border: none;
+      box-shadow: 0 2px 10px rgba(0,102,255,0.2);
     }
-    .nav-cta:hover { background: #0052CC; transform: translateY(-1px); }
+    .nav-cta:hover { background: #0052CC; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,102,255,0.35); }
+    .nav-cta:active { transform: translateY(0); background: #004099; }
 
     /* ===== HERO ===== */
     .hero {
       position: relative;
-      padding: 160px 0 100px;
+      padding: 160px 0 120px;
       overflow: hidden;
-      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,102,255,0.12) 0%, transparent 60%),
+      background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0,102,255,0.15) 0%, transparent 60%),
+                  radial-gradient(ellipse 40% 40% at 80% 20%, rgba(0,200,150,0.06) 0%, transparent 50%),
                   linear-gradient(180deg, #0A1628 0%, #0D1B2E 100%);
     }
     .hero::before {
@@ -132,11 +164,12 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: #0066FF;
-      margin-bottom: 28px;
-      padding: 8px 20px;
-      border: 1px solid rgba(0,102,255,0.25);
+      margin-bottom: 32px;
+      padding: 10px 24px;
+      border: 1px solid rgba(0,102,255,0.3);
       border-radius: 100px;
-      background: rgba(0,102,255,0.06);
+      background: rgba(0,102,255,0.08);
+      box-shadow: 0 0 20px rgba(0,102,255,0.1), inset 0 0 20px rgba(0,102,255,0.03);
     }
     .hero-badge::before {
       content: '';
@@ -151,20 +184,28 @@
       50% { opacity: 0.5; transform: scale(1.4); }
     }
     .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-size: clamp(2.25rem, 5.5vw, 3.75rem);
       font-weight: 900;
       color: #fff;
       letter-spacing: -0.03em;
-      line-height: 1.1;
-      margin-bottom: 20px;
+      line-height: 1.08;
+      margin-bottom: 24px;
+      text-transform: none;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, #0066FF, #00C896);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
     .hero-subtitle {
-      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-size: clamp(1.0625rem, 2.5vw, 1.375rem);
       font-weight: 400;
-      color: #8892A4;
+      color: #A0AAB8;
       max-width: 700px;
-      margin: 0 auto 50px;
-      line-height: 1.6;
+      margin: 0 auto 56px;
+      line-height: 1.65;
     }
 
     /* Stat Badges */
@@ -176,23 +217,27 @@
       margin: 0 auto;
     }
     .hero-stat {
-      background: rgba(255,255,255,0.04);
+      background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
       border: 1px solid rgba(255,255,255,0.08);
       border-radius: 16px;
-      padding: 28px 16px;
+      padding: 32px 16px;
       text-align: center;
-      transition: transform 0.3s, border-color 0.3s;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
     }
     .hero-stat:hover {
-      transform: translateY(-4px);
-      border-color: rgba(0,200,150,0.3);
+      transform: translateY(-5px);
+      border-color: rgba(0,200,150,0.35);
+      box-shadow: 0 8px 32px rgba(0,200,150,0.08), 0 0 0 1px rgba(0,200,150,0.1);
     }
     .hero-stat-value {
       font-size: clamp(1.5rem, 3vw, 2.25rem);
       font-weight: 800;
-      color: #00C896;
+      background: linear-gradient(135deg, #00C896, #00E6AA);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
       line-height: 1;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .hero-stat-label {
       font-size: 0.8125rem;
@@ -214,15 +259,15 @@
       background: #070F1C;
     }
     .section-heading {
-      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-size: clamp(1.625rem, 3.5vw, 2.5rem);
       font-weight: 800;
       color: #fff;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
       margin-bottom: 20px;
     }
     .section-text {
-      font-size: 1.0625rem;
+      font-size: 1rem;
       color: #8892A4;
       max-width: 720px;
       line-height: 1.8;
@@ -238,7 +283,10 @@
     .challenge-highlight {
       font-size: clamp(2.5rem, 5vw, 4rem);
       font-weight: 900;
-      color: #FF9838;
+      background: linear-gradient(135deg, #FF9838, #FFB870);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
       line-height: 1;
       margin-bottom: 8px;
       letter-spacing: -0.03em;
@@ -281,9 +329,10 @@
     }
     .challenge-right {
       background: linear-gradient(135deg, rgba(255,152,56,0.06) 0%, rgba(255,152,56,0.02) 100%);
-      border: 1px solid rgba(255,152,56,0.12);
+      border: 1px solid rgba(255,152,56,0.15);
       border-radius: 20px;
       padding: 40px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
     }
     .challenge-right-title {
       font-size: 0.75rem;
@@ -348,10 +397,11 @@
 
     /* ===== RESULTS BANNER ===== */
     .results-banner {
-      padding: 80px 0;
-      background: linear-gradient(135deg, rgba(0,200,150,0.08) 0%, rgba(0,102,255,0.05) 100%);
-      border-top: 1px solid rgba(0,200,150,0.15);
-      border-bottom: 1px solid rgba(0,200,150,0.15);
+      padding: 100px 0;
+      background: linear-gradient(135deg, rgba(0,200,150,0.08) 0%, rgba(0,102,255,0.05) 50%, rgba(0,200,150,0.04) 100%);
+      border-top: 1px solid rgba(0,200,150,0.18);
+      border-bottom: 1px solid rgba(0,200,150,0.18);
+      position: relative;
     }
     .results-grid {
       display: grid;
@@ -359,18 +409,19 @@
       gap: 24px;
     }
     .result-card {
-      background: rgba(255,255,255,0.03);
+      background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.015) 100%);
       border: 1px solid rgba(255,255,255,0.08);
       border-radius: 16px;
       padding: 36px 24px;
       text-align: center;
       position: relative;
       overflow: hidden;
-      transition: transform 0.3s, border-color 0.3s;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
     }
     .result-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-5px);
       border-color: rgba(0,200,150,0.3);
+      box-shadow: 0 12px 36px rgba(0,200,150,0.08), 0 0 0 1px rgba(0,200,150,0.08);
     }
     .result-card::before {
       content: '';
@@ -386,9 +437,12 @@
     .result-value {
       font-size: clamp(2rem, 4vw, 2.75rem);
       font-weight: 900;
-      color: #00C896;
+      background: linear-gradient(135deg, #00C896, #00E6AA);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
       line-height: 1;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       letter-spacing: -0.02em;
     }
     .result-label {
@@ -399,7 +453,7 @@
     }
     .result-desc {
       font-size: 0.8125rem;
-      color: #6B7588;
+      color: #8892A4;
       line-height: 1.4;
     }
 
@@ -438,8 +492,8 @@
       width: 42px;
       height: 42px;
       border-radius: 12px;
-      background: rgba(0,102,255,0.12);
-      border: 1px solid rgba(0,102,255,0.25);
+      background: linear-gradient(135deg, rgba(0,102,255,0.18) 0%, rgba(0,102,255,0.08) 100%);
+      border: 1px solid rgba(0,102,255,0.3);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -447,6 +501,7 @@
       font-weight: 800;
       color: #0066FF;
       z-index: 1;
+      box-shadow: 0 0 16px rgba(0,102,255,0.1);
     }
     .step-title {
       font-size: 1.125rem;
@@ -468,15 +523,34 @@
       gap: 24px;
     }
     .pillar-card {
-      background: rgba(255,255,255,0.03);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
       border: 1px solid rgba(255,255,255,0.08);
       border-radius: 20px;
       padding: 40px 32px;
-      transition: transform 0.3s, border-color 0.3s;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      position: relative;
+      overflow: hidden;
     }
+    .pillar-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 2px;
+      border-radius: 0 0 2px 2px;
+      opacity: 0.6;
+      transition: opacity 0.35s ease;
+    }
+    .pillar-card:hover::before { opacity: 1; }
+    .pillar-card:nth-child(1)::before { background: #0066FF; }
+    .pillar-card:nth-child(2)::before { background: #00C896; }
+    .pillar-card:nth-child(3)::before { background: #FF9838; }
+    .pillar-card:nth-child(4)::before { background: #805AFF; }
     .pillar-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(0,102,255,0.3);
+      transform: translateY(-5px);
+      border-color: rgba(255,255,255,0.14);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.25);
     }
     .pillar-icon {
       width: 52px;
@@ -519,8 +593,12 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #3A4560;
+      background: #4A5568;
     }
+    .pillar-card:nth-child(1) .pillar-bullets li::before { background: rgba(0,102,255,0.5); }
+    .pillar-card:nth-child(2) .pillar-bullets li::before { background: rgba(0,200,150,0.5); }
+    .pillar-card:nth-child(3) .pillar-bullets li::before { background: rgba(255,152,56,0.5); }
+    .pillar-card:nth-child(4) .pillar-bullets li::before { background: rgba(128,90,255,0.5); }
 
     /* ===== VALIDATION ===== */
     .validation-section {
@@ -556,6 +634,7 @@
       height: 24px;
       border-radius: 8px;
       background: rgba(0,200,150,0.12);
+      border: 1px solid rgba(0,200,150,0.15);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -574,45 +653,77 @@
       font-size: 1.0625rem;
       font-style: italic;
       color: #00C896;
-      margin-top: 32px;
+      margin-top: 40px;
       font-weight: 500;
+      padding-top: 32px;
+      border-top: 1px solid rgba(0,200,150,0.12);
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
     /* ===== TESTIMONIAL ===== */
     .testimonial-section {
-      padding: 100px 0;
-      background: linear-gradient(135deg, rgba(0,102,255,0.06) 0%, rgba(0,102,255,0.02) 100%);
+      padding: 120px 0;
+      background: linear-gradient(180deg, #070F1C 0%, #0A1628 50%, #070F1C 100%);
+      position: relative;
+    }
+    .testimonial-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(0,102,255,0.06) 0%, transparent 70%);
+      pointer-events: none;
     }
     .testimonial-card {
-      max-width: 860px;
+      max-width: 800px;
       margin: 0 auto;
       text-align: center;
       position: relative;
+      background: linear-gradient(135deg, rgba(0,102,255,0.06) 0%, rgba(0,102,255,0.02) 100%);
+      border: 1px solid rgba(0,102,255,0.15);
+      border-radius: 24px;
+      padding: 60px 56px 52px;
     }
     .testimonial-quote-mark {
-      font-size: 6rem;
-      color: rgba(0,102,255,0.2);
+      font-size: 7rem;
+      background: linear-gradient(180deg, rgba(0,102,255,0.35) 0%, rgba(0,102,255,0.08) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
       font-family: Georgia, serif;
       line-height: 0.5;
-      margin-bottom: 16px;
+      margin-bottom: 24px;
     }
     .testimonial-text {
-      font-size: clamp(1.0625rem, 2vw, 1.3125rem);
+      margin: 0 0 36px;
+    }
+    .testimonial-text p {
+      font-size: clamp(1.0625rem, 2vw, 1.25rem);
       font-weight: 400;
       color: #D0D8E4;
-      line-height: 1.8;
+      line-height: 1.85;
       font-style: italic;
-      margin-bottom: 32px;
+      margin: 0;
+    }
+    .testimonial-divider {
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, #0066FF, #00C896);
+      margin: 0 auto 24px;
+      border-radius: 1px;
     }
     .testimonial-author {
       font-size: 0.9375rem;
-      font-weight: 600;
-      color: #0066FF;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.01em;
     }
     .testimonial-role {
       font-size: 0.8125rem;
-      color: #6B7588;
+      color: #0066FF;
       margin-top: 4px;
+      font-weight: 500;
     }
 
     /* ===== ROI ===== */
@@ -624,16 +735,17 @@
       margin: 48px auto 0;
     }
     .roi-card {
-      background: rgba(255,255,255,0.03);
+      background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.015) 100%);
       border: 1px solid rgba(255,255,255,0.08);
       border-radius: 16px;
       padding: 36px 28px;
       text-align: center;
-      transition: transform 0.3s, border-color 0.3s;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
     }
     .roi-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(0,200,150,0.3);
+      transform: translateY(-5px);
+      border-color: rgba(255,255,255,0.15);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.2);
     }
     .roi-icon {
       width: 56px;
@@ -679,16 +791,20 @@
       font-weight: 700;
       padding: 18px 44px;
       border-radius: 12px;
-      background: #0066FF;
+      background: linear-gradient(135deg, #0066FF 0%, #0052CC 100%);
       color: #fff;
       border: none;
       cursor: pointer;
-      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 4px 16px rgba(0,102,255,0.25);
     }
     .cta-btn:hover {
-      background: #0052CC;
       transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(0,102,255,0.3);
+      box-shadow: 0 8px 36px rgba(0,102,255,0.4), 0 0 0 1px rgba(0,102,255,0.3);
+    }
+    .cta-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(0,102,255,0.2);
     }
     .cta-btn svg {
       width: 18px;
@@ -702,13 +818,63 @@
 
     /* ===== FOOTER ===== */
     .footer {
-      padding: 40px 0;
+      padding: 48px 0;
       border-top: 1px solid rgba(255,255,255,0.06);
       text-align: center;
     }
     .footer-text {
       font-size: 0.8125rem;
-      color: #4A5568;
+      color: #8892A4;
+    }
+
+    /* ===== SCROLL PROGRESS BAR ===== */
+    .nav-progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #0066FF, #00C896);
+      width: 0%;
+    }
+
+    /* ===== BACK TO TOP ===== */
+    .back-to-top {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(0,102,255,0.15);
+      border: 1px solid rgba(0,102,255,0.25);
+      color: #0066FF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.3s, transform 0.3s, background 0.2s;
+      pointer-events: none;
+      z-index: 999;
+    }
+    .back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .back-to-top:hover { background: rgba(0,102,255,0.25); }
+    .back-to-top svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ===== REDUCED MOTION ===== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+      .fade-in { opacity: 1; transform: none; }
     }
 
     /* ===== RESPONSIVE ===== */
@@ -731,6 +897,8 @@
       .step-item { padding-left: 60px; }
       .step-number { left: 0; width: 38px; height: 38px; font-size: 0.875rem; }
       .pillar-card { padding: 32px 24px; }
+      .testimonial-card { padding: 40px 28px 36px; }
+      .testimonial-section { padding: 80px 0; }
     }
     @media (max-width: 480px) {
       .hero-stats { grid-template-columns: 1fr 1fr; }
@@ -742,18 +910,21 @@
 <body>
 
   <!-- ===== NAVIGATION ===== -->
-  <nav class="nav" id="nav">
+  <nav class="nav" id="nav" aria-label="Main navigation">
     <div class="container nav-inner">
-      <div class="nav-logo">Arca<span>Science</span></div>
+      <a href="#hero" class="nav-logo">Arca<span>Science</span></a>
       <a href="#cta" class="nav-cta">Request a Demo</a>
     </div>
+    <div class="nav-progress" id="navProgress"></div>
   </nav>
+
+  <main>
 
   <!-- ===== HERO ===== -->
   <section class="hero" id="hero">
     <div class="container hero-content">
       <div class="hero-badge">Case Study &mdash; Sanofi</div>
-      <h1>AI-POWERED BENEFIT-RISK ASSESSMENT PLATFORM</h1>
+      <h1>AI-Powered <em>Benefit-Risk</em> Assessment Platform</h1>
       <p class="hero-subtitle">Transforming Pre-Clinical Decision-Making: The Sanofi Case Study</p>
       <div class="hero-stats">
         <div class="hero-stat fade-in">
@@ -882,22 +1053,22 @@
           <div class="step-title">Evidence Integration at Scale</div>
           <div class="step-desc">11,700 verified evidence sources integrated for the targeted rare disease&mdash;including clinical trial registries, peer-reviewed publications, case reports, and meta-analyses.</div>
         </div>
-        <div class="step-item fade-in fade-in-delay-1">
+        <div class="step-item fade-in fade-in-delay-2">
           <div class="step-number">3</div>
           <div class="step-title">Comprehensive Disease Analysis</div>
           <div class="step-desc">Disease characteristics and unmet needs identification, complete target/pathway/biomarker mapping, full synthetic clinical landscape study, regulatory timelines, and comprehensive safety and efficacy outcomes.</div>
         </div>
-        <div class="step-item fade-in fade-in-delay-2">
+        <div class="step-item fade-in fade-in-delay-3">
           <div class="step-number">4</div>
           <div class="step-title">Data Extraction &amp; Harmonization</div>
           <div class="step-desc">AI-powered extraction of all relevant evidence related to key actual/potential benefits and risks. Harmonization and clustering of relevant data points with reassessment of key benefits and risks.</div>
         </div>
-        <div class="step-item fade-in fade-in-delay-2">
+        <div class="step-item fade-in fade-in-delay-4">
           <div class="step-number">5</div>
           <div class="step-title">PICOS-Based Data Enrichment</div>
           <div class="step-desc">Extraction of data points related to populations, interventions, comparators, and study characteristics. System of organ class and aspect assignment for risks and benefits, respectively.</div>
         </div>
-        <div class="step-item fade-in fade-in-delay-3">
+        <div class="step-item fade-in fade-in-delay-5">
           <div class="step-number">6</div>
           <div class="step-title">Head-to-Head Product Profiling</div>
           <div class="step-desc">Direct benchmark between pre-clinical molecule and authorized comparator with full source access. Generation of benefit-risk tree, table, and descriptive analysis with data visualizations.</div>
@@ -1005,14 +1176,17 @@
   <!-- ===== TESTIMONIAL ===== -->
   <section class="testimonial-section" id="testimonial">
     <div class="container">
-      <div class="testimonial-card fade-in">
-        <div class="testimonial-quote-mark">&ldquo;</div>
-        <p class="testimonial-text">
-          As BRA experts, we're naturally skeptical of automated approaches. But when we benchmarked the AI platform against our own completed study, the quality was undeniable. The outputs are rigorous, fully sourced, and actionable. This technology allows us to apply our expertise to more molecules in pre-clinical development&mdash;exactly where comprehensive risk assessment has the greatest impact.
-        </p>
-        <div class="testimonial-author">Senior BRA Expert</div>
-        <div class="testimonial-role">Sanofi Global Translational Medicine</div>
-      </div>
+      <figure class="testimonial-card fade-in">
+        <div class="testimonial-quote-mark" aria-hidden="true">&ldquo;</div>
+        <blockquote class="testimonial-text">
+          <p>As BRA experts, we're naturally skeptical of automated approaches. But when we benchmarked the AI platform against our own completed study, the quality was undeniable. The outputs are rigorous, fully sourced, and actionable. This technology allows us to apply our expertise to more molecules in pre-clinical development&mdash;exactly where comprehensive risk assessment has the greatest impact.</p>
+        </blockquote>
+        <div class="testimonial-divider"></div>
+        <figcaption>
+          <span class="testimonial-author">Senior BRA Expert</span>
+          <span class="testimonial-role">Sanofi Global Translational Medicine</span>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -1066,51 +1240,85 @@
     </div>
   </section>
 
+  </main>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <div class="container">
-      <p class="footer-text">&copy; 2025 ArcaScience. All rights reserved.</p>
+      <p class="footer-text">&copy; <script>document.write(new Date().getFullYear())</script> ArcaScience. All rights reserved.</p>
     </div>
   </footer>
 
   <!-- ===== JAVASCRIPT ===== -->
   <script>
-    // Scroll-based nav style
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Scroll-based nav style + progress bar + back-to-top
     const nav = document.getElementById('nav');
-    function updateNav() {
+    const navProgress = document.getElementById('navProgress');
+    const backToTop = document.getElementById('backToTop');
+
+    function onScroll() {
       nav.classList.toggle('scrolled', window.scrollY > 40);
+      // Progress bar
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight > 0) navProgress.style.width = (scrollTop / docHeight * 100) + '%';
+      // Back to top
+      backToTop.classList.toggle('visible', scrollTop > 600);
     }
-    window.addEventListener('scroll', updateNav, { passive: true });
-    updateNav();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
 
     // Intersection Observer for fade-in animations
     const fadeEls = document.querySelectorAll('.fade-in');
-    const fadeObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          fadeObserver.unobserve(entry.target);
-        }
+    if (prefersReducedMotion) {
+      fadeEls.forEach(el => el.classList.add('visible'));
+    } else {
+      const fadeObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.willChange = 'opacity, transform';
+            entry.target.classList.add('visible');
+            entry.target.addEventListener('transitionend', () => {
+              entry.target.style.willChange = 'auto';
+            }, { once: true });
+            fadeObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.15,
+        rootMargin: '0px 0px -40px 0px'
       });
-    }, {
-      threshold: 0.15,
-      rootMargin: '0px 0px -40px 0px'
-    });
-    fadeEls.forEach(el => fadeObserver.observe(el));
+      fadeEls.forEach(el => fadeObserver.observe(el));
+    }
 
     // Count-up animation for stat numbers
     function animateCountUp(el) {
       const target = parseInt(el.dataset.target, 10);
       const suffix = el.dataset.suffix || '';
       const useSeparator = el.dataset.separator === 'true';
-      const duration = 2000;
+      if (prefersReducedMotion) {
+        el.textContent = (useSeparator ? target.toLocaleString() : target) + suffix;
+        return;
+      }
+      const duration = target > 1000 ? 2200 : 1600;
       const start = performance.now();
 
       function tick(now) {
         const elapsed = now - start;
         const progress = Math.min(elapsed / duration, 1);
-        // Ease out cubic
-        const eased = 1 - Math.pow(1 - progress, 3);
+        // Ease-out exponential for snappier feel
+        const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
         const current = Math.round(eased * target);
         const display = useSeparator ? current.toLocaleString() : current;
         el.textContent = display + suffix;
@@ -1130,13 +1338,17 @@
     }, { threshold: 0.5 });
     countEls.forEach(el => countObserver.observe(el));
 
-    // Smooth scroll for anchor links
+    // Smooth scroll for anchor links with navbar offset
     document.querySelectorAll('a[href^="#"]').forEach(link => {
       link.addEventListener('click', e => {
+        const href = link.getAttribute('href');
+        if (href === '#') return;
         e.preventDefault();
-        const target = document.querySelector(link.getAttribute('href'));
+        const target = document.querySelector(href);
         if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const navHeight = nav.offsetHeight;
+          const targetPos = target.getBoundingClientRect().top + window.scrollY - navHeight - 16;
+          window.scrollTo({ top: targetPos, behavior: 'smooth' });
         }
       });
     });
