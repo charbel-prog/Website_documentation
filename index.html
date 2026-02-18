@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArcaScience — Sanofi Case Study | AI-Powered Benefit-Risk Assessment</title>
+  <meta name="description" content="How Sanofi's Global Translational Medicine team achieved 80% time reduction in benefit-risk assessment using ArcaScience's AI platform.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #E0E6ED;
+      background: #0A1628;
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ===== UTILITIES ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+    .label-problem { background: rgba(255, 152, 56, 0.15); color: #FF9838; }
+    .label-solution { background: rgba(0, 102, 255, 0.15); color: #0066FF; }
+    .label-impact { background: rgba(0, 200, 150, 0.15); color: #00C896; }
+    .label-neutral { background: rgba(255, 255, 255, 0.08); color: #8892A4; }
+
+    /* Fade-in animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+    .fade-in-delay-4 { transition-delay: 0.4s; }
+
+    /* ===== NAVIGATION ===== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 16px 0;
+      transition: background 0.3s, box-shadow 0.3s, padding 0.3s;
+    }
+    .nav.scrolled {
+      background: rgba(10, 22, 40, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.06);
+      padding: 12px 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: #0066FF; }
+    .nav-cta {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 10px 24px;
+      border-radius: 8px;
+      background: #0066FF;
+      color: #fff;
+      transition: background 0.2s, transform 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .nav-cta:hover { background: #0052CC; transform: translateY(-1px); }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      padding: 160px 0 100px;
+      overflow: hidden;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,102,255,0.12) 0%, transparent 60%),
+                  linear-gradient(180deg, #0A1628 0%, #0D1B2E 100%);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+    .hero-content {
+      position: relative;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #0066FF;
+      margin-bottom: 28px;
+      padding: 8px 20px;
+      border: 1px solid rgba(0,102,255,0.25);
+      border-radius: 100px;
+      background: rgba(0,102,255,0.06);
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #0066FF;
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-weight: 400;
+      color: #8892A4;
+      max-width: 700px;
+      margin: 0 auto 50px;
+      line-height: 1.6;
+    }
+
+    /* Stat Badges */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .hero-stat {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 28px 16px;
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .hero-stat:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0,200,150,0.3);
+    }
+    .hero-stat-value {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 800;
+      color: #00C896;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .hero-stat-label {
+      font-size: 0.8125rem;
+      color: #8892A4;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    /* Counter animation */
+    .count-up {
+      display: inline-block;
+    }
+
+    /* ===== SECTIONS COMMON ===== */
+    .section {
+      padding: 100px 0;
+    }
+    .section-dark {
+      background: #070F1C;
+    }
+    .section-heading {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .section-text {
+      font-size: 1.0625rem;
+      color: #8892A4;
+      max-width: 720px;
+      line-height: 1.8;
+    }
+
+    /* ===== EXECUTIVE SUMMARY / CHALLENGE ===== */
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .challenge-highlight {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900;
+      color: #FF9838;
+      line-height: 1;
+      margin-bottom: 8px;
+      letter-spacing: -0.03em;
+    }
+    .challenge-highlight-label {
+      font-size: 1rem;
+      color: #FF9838;
+      font-weight: 600;
+      margin-bottom: 32px;
+      opacity: 0.8;
+    }
+    .challenge-body {
+      font-size: 1.0625rem;
+      color: #A0AAB8;
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+    .challenge-consequences {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .challenge-consequences li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 0.9375rem;
+      color: #C0C8D4;
+      line-height: 1.6;
+    }
+    .challenge-consequences li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 8px;
+      height: 8px;
+      margin-top: 8px;
+      border-radius: 2px;
+      background: #FF9838;
+    }
+    .challenge-right {
+      background: linear-gradient(135deg, rgba(255,152,56,0.06) 0%, rgba(255,152,56,0.02) 100%);
+      border: 1px solid rgba(255,152,56,0.12);
+      border-radius: 20px;
+      padding: 40px;
+    }
+    .challenge-right-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FF9838;
+      margin-bottom: 24px;
+    }
+    .challenge-metric {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .challenge-metric:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .challenge-metric-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+    }
+    .challenge-metric-text {
+      font-size: 0.9375rem;
+      color: #8892A4;
+      line-height: 1.4;
+    }
+
+    /* ===== PILOT CONTEXT ===== */
+    .pilot-block {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .pilot-timeline-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #0066FF;
+      padding: 10px 24px;
+      border: 1px solid rgba(0,102,255,0.25);
+      border-radius: 100px;
+      background: rgba(0,102,255,0.06);
+      margin-bottom: 32px;
+    }
+    .pilot-timeline-badge svg {
+      width: 16px;
+      height: 16px;
+      fill: #0066FF;
+    }
+    .pilot-text {
+      font-size: 1.125rem;
+      color: #A0AAB8;
+      line-height: 1.8;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* ===== RESULTS BANNER ===== */
+    .results-banner {
+      padding: 80px 0;
+      background: linear-gradient(135deg, rgba(0,200,150,0.08) 0%, rgba(0,102,255,0.05) 100%);
+      border-top: 1px solid rgba(0,200,150,0.15);
+      border-bottom: 1px solid rgba(0,200,150,0.15);
+    }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .result-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 36px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .result-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0,200,150,0.3);
+    }
+    .result-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 3px;
+      background: #00C896;
+      border-radius: 0 0 4px 4px;
+    }
+    .result-value {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 900;
+      color: #00C896;
+      line-height: 1;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+    .result-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .result-desc {
+      font-size: 0.8125rem;
+      color: #6B7588;
+      line-height: 1.4;
+    }
+
+    /* ===== SOLUTION METHODOLOGY ===== */
+    .solution-intro {
+      max-width: 700px;
+      margin-bottom: 60px;
+    }
+    .solution-intro .section-text {
+      margin-top: 16px;
+    }
+    .steps-flow {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .steps-flow::before {
+      content: '';
+      position: absolute;
+      left: 28px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, #0066FF 0%, rgba(0,102,255,0.1) 100%);
+    }
+    .step-item {
+      position: relative;
+      padding-left: 76px;
+      padding-bottom: 48px;
+    }
+    .step-item:last-child { padding-bottom: 0; }
+    .step-number {
+      position: absolute;
+      left: 8px;
+      top: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(0,102,255,0.12);
+      border: 1px solid rgba(0,102,255,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0066FF;
+      z-index: 1;
+    }
+    .step-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .step-desc {
+      font-size: 0.9375rem;
+      color: #8892A4;
+      line-height: 1.7;
+    }
+
+    /* ===== STRATEGIC VALUE ===== */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .pillar-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 40px 32px;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .pillar-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0,102,255,0.3);
+    }
+    .pillar-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+    .pillar-icon-1 { background: rgba(0,102,255,0.12); }
+    .pillar-icon-2 { background: rgba(0,200,150,0.12); }
+    .pillar-icon-3 { background: rgba(255,152,56,0.12); }
+    .pillar-icon-4 { background: rgba(128,90,255,0.12); }
+    .pillar-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .pillar-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pillar-bullets li {
+      font-size: 0.9375rem;
+      color: #8892A4;
+      line-height: 1.6;
+      padding-left: 18px;
+      position: relative;
+    }
+    .pillar-bullets li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #3A4560;
+    }
+
+    /* ===== VALIDATION ===== */
+    .validation-section {
+      background: #070F1C;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .validation-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .validation-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      text-align: left;
+      max-width: 640px;
+      margin: 40px auto;
+    }
+    .validation-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 1rem;
+      color: #C0C8D4;
+      line-height: 1.6;
+    }
+    .validation-check {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: rgba(0,200,150,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .validation-check svg {
+      width: 14px;
+      height: 14px;
+      stroke: #00C896;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .validation-closing {
+      font-size: 1.0625rem;
+      font-style: italic;
+      color: #00C896;
+      margin-top: 32px;
+      font-weight: 500;
+    }
+
+    /* ===== TESTIMONIAL ===== */
+    .testimonial-section {
+      padding: 100px 0;
+      background: linear-gradient(135deg, rgba(0,102,255,0.06) 0%, rgba(0,102,255,0.02) 100%);
+    }
+    .testimonial-card {
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+    }
+    .testimonial-quote-mark {
+      font-size: 6rem;
+      color: rgba(0,102,255,0.2);
+      font-family: Georgia, serif;
+      line-height: 0.5;
+      margin-bottom: 16px;
+    }
+    .testimonial-text {
+      font-size: clamp(1.0625rem, 2vw, 1.3125rem);
+      font-weight: 400;
+      color: #D0D8E4;
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 32px;
+    }
+    .testimonial-author {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: #0066FF;
+    }
+    .testimonial-role {
+      font-size: 0.8125rem;
+      color: #6B7588;
+      margin-top: 4px;
+    }
+
+    /* ===== ROI ===== */
+    .roi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 900px;
+      margin: 48px auto 0;
+    }
+    .roi-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 36px 28px;
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .roi-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0,200,150,0.3);
+    }
+    .roi-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 1.5rem;
+    }
+    .roi-icon-1 { background: rgba(0,200,150,0.12); }
+    .roi-icon-2 { background: rgba(0,102,255,0.12); }
+    .roi-icon-3 { background: rgba(128,90,255,0.12); }
+    .roi-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .roi-desc {
+      font-size: 0.875rem;
+      color: #8892A4;
+      line-height: 1.5;
+    }
+
+    /* ===== ABOUT & CTA ===== */
+    .about-section {
+      text-align: center;
+    }
+    .about-text {
+      font-size: 1.0625rem;
+      color: #8892A4;
+      max-width: 700px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      padding: 18px 44px;
+      border-radius: 12px;
+      background: #0066FF;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .cta-btn:hover {
+      background: #0052CC;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,102,255,0.3);
+    }
+    .cta-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      padding: 40px 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      text-align: center;
+    }
+    .footer-text {
+      font-size: 0.8125rem;
+      color: #4A5568;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .hero-stats { grid-template-columns: repeat(2, 1fr); max-width: 500px; }
+      .challenge-grid { grid-template-columns: 1fr; gap: 40px; }
+      .results-grid { grid-template-columns: repeat(2, 1fr); }
+      .pillars-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .section { padding: 72px 0; }
+      .hero { padding: 120px 0 72px; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .hero-stat { padding: 20px 12px; }
+      .results-banner { padding: 60px 0; }
+      .results-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .result-card { padding: 28px 16px; }
+      .roi-grid { grid-template-columns: 1fr; max-width: 400px; }
+      .steps-flow::before { left: 20px; }
+      .step-item { padding-left: 60px; }
+      .step-number { left: 0; width: 38px; height: 38px; font-size: 0.875rem; }
+      .pillar-card { padding: 32px 24px; }
+    }
+    @media (max-width: 480px) {
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+      .results-grid { grid-template-columns: 1fr; max-width: 340px; margin: 0 auto; }
+      .challenge-right { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <div class="nav-logo">Arca<span>Science</span></div>
+      <a href="#cta" class="nav-cta">Request a Demo</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="container hero-content">
+      <div class="hero-badge">Case Study &mdash; Sanofi</div>
+      <h1>AI-POWERED BENEFIT-RISK ASSESSMENT PLATFORM</h1>
+      <p class="hero-subtitle">Transforming Pre-Clinical Decision-Making: The Sanofi Case Study</p>
+      <div class="hero-stats">
+        <div class="hero-stat fade-in">
+          <div class="hero-stat-value"><span class="count-up" data-target="80" data-suffix="%">0%</span></div>
+          <div class="hero-stat-label">Time Reduction</div>
+        </div>
+        <div class="hero-stat fade-in fade-in-delay-1">
+          <div class="hero-stat-value"><span class="count-up" data-target="11700" data-separator="true">0</span></div>
+          <div class="hero-stat-label">Evidence Sources</div>
+        </div>
+        <div class="hero-stat fade-in fade-in-delay-2">
+          <div class="hero-stat-value">5&ndash;6x</div>
+          <div class="hero-stat-label">More Molecules Evaluated</div>
+        </div>
+        <div class="hero-stat fade-in fade-in-delay-3">
+          <div class="hero-stat-value"><span class="count-up" data-target="100" data-suffix="%">0%</span></div>
+          <div class="hero-stat-label">Risk Capture</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXECUTIVE SUMMARY — THE CHALLENGE ===== -->
+  <section class="section" id="challenge">
+    <div class="container">
+      <span class="section-label label-problem fade-in">The Problem</span>
+      <div class="challenge-grid">
+        <div class="fade-in">
+          <div class="challenge-highlight">6 months.</div>
+          <div class="challenge-highlight-label">That's the bottleneck.</div>
+          <p class="challenge-body">
+            That's how long comprehensive benefit-risk assessment takes using traditional expert-led approaches, creating a critical bottleneck in pre-clinical portfolio management. Pharmaceutical companies can thoroughly evaluate only 2&ndash;3 molecules per team annually, forcing difficult trade-offs between analytical depth and decision speed.
+          </p>
+          <ul class="challenge-consequences">
+            <li>Significant valuable molecules may be deprioritized</li>
+            <li>Late-stage failures could have been predicted earlier</li>
+            <li>Competitive intelligence gathering remains resource-prohibitive</li>
+          </ul>
+        </div>
+        <div class="challenge-right fade-in fade-in-delay-2">
+          <div class="challenge-right-title">The Opportunity Cost</div>
+          <div class="challenge-metric">
+            <div class="challenge-metric-value">6 mo</div>
+            <div class="challenge-metric-text">Per traditional BRA assessment</div>
+          </div>
+          <div class="challenge-metric">
+            <div class="challenge-metric-value">2&ndash;3</div>
+            <div class="challenge-metric-text">Molecules evaluated per team per year</div>
+          </div>
+          <div class="challenge-metric">
+            <div class="challenge-metric-value">High</div>
+            <div class="challenge-metric-text">Risk of late-stage clinical failures</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== THE PILOT — CONTEXT ===== -->
+  <section class="section section-dark" id="pilot">
+    <div class="container">
+      <div class="pilot-block fade-in">
+        <span class="section-label label-solution">The Pilot</span>
+        <div class="pilot-timeline-badge">
+          <svg viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm0 14.5A6.5 6.5 0 1 1 8 1.5a6.5 6.5 0 0 1 0 13zM8.5 4H7v5l4.25 2.55.75-1.23-3.5-2.07V4z"/></svg>
+          October 2024 &ndash; July 2025
+        </div>
+        <h2 class="section-heading">Sanofi Global Translational Medicine Pilot</h2>
+        <p class="pilot-text">
+          Sanofi's Global Translational Medicine team partnered with ArcaScience to validate whether AI could deliver expert-quality BRA in a fraction of traditional timelines. The project focused on a pre-clinical rare disease molecule and included direct benchmarking against Sanofi's previously completed expert study&mdash;providing objective quality validation.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RESULTS — IMPACT STATS BANNER ===== -->
+  <section class="results-banner" id="results">
+    <div class="container">
+      <div style="text-align:center; margin-bottom: 48px;" class="fade-in">
+        <span class="section-label label-impact">Results</span>
+        <h2 class="section-heading">Results That Transform Economics</h2>
+      </div>
+      <div class="results-grid">
+        <div class="result-card fade-in">
+          <div class="result-value">3&ndash;4 wk</div>
+          <div class="result-label">Subsequent Analysis</div>
+          <div class="result-desc">Down from 6 months for each follow-on assessment</div>
+        </div>
+        <div class="result-card fade-in fade-in-delay-1">
+          <div class="result-value">11,700</div>
+          <div class="result-label">Evidence Sources</div>
+          <div class="result-desc">Trials, publications, case reports & meta-analyses</div>
+        </div>
+        <div class="result-card fade-in fade-in-delay-2">
+          <div class="result-value">100%</div>
+          <div class="result-label">Known Risks Captured</div>
+          <div class="result-desc">Plus 5 additional key potential risks identified</div>
+        </div>
+        <div class="result-card fade-in fade-in-delay-3">
+          <div class="result-value">80%</div>
+          <div class="result-label">Time Reduction</div>
+          <div class="result-desc">Versus traditional expert-led methods</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SOLUTION — 6-STEP METHODOLOGY ===== -->
+  <section class="section" id="solution">
+    <div class="container">
+      <div class="solution-intro fade-in">
+        <span class="section-label label-solution">The Solution</span>
+        <h2 class="section-heading">How It Works &mdash; 6-Step AI BRAT Methodology</h2>
+        <p class="section-text">
+          ArcaScience's AI-powered BRA platform analyzes thousands of medical evidence sources to deliver comprehensive, FDA-quality benefit-risk assessments in weeks instead of months. The technology integrates clinical trials, publications, and regulatory data to provide fully sourced benefit&ndash;risk profiles, competitive intelligence, disease analysis, and clinical landscape analysis.
+        </p>
+      </div>
+      <div class="steps-flow">
+        <div class="step-item fade-in">
+          <div class="step-number">1</div>
+          <div class="step-title">Study Configuration</div>
+          <div class="step-desc">Identification of relevant datasources, reference drug selection per customer specifications, and definition of the question of interest with inclusion/exclusion criteria.</div>
+        </div>
+        <div class="step-item fade-in fade-in-delay-1">
+          <div class="step-number">2</div>
+          <div class="step-title">Evidence Integration at Scale</div>
+          <div class="step-desc">11,700 verified evidence sources integrated for the targeted rare disease&mdash;including clinical trial registries, peer-reviewed publications, case reports, and meta-analyses.</div>
+        </div>
+        <div class="step-item fade-in fade-in-delay-1">
+          <div class="step-number">3</div>
+          <div class="step-title">Comprehensive Disease Analysis</div>
+          <div class="step-desc">Disease characteristics and unmet needs identification, complete target/pathway/biomarker mapping, full synthetic clinical landscape study, regulatory timelines, and comprehensive safety and efficacy outcomes.</div>
+        </div>
+        <div class="step-item fade-in fade-in-delay-2">
+          <div class="step-number">4</div>
+          <div class="step-title">Data Extraction &amp; Harmonization</div>
+          <div class="step-desc">AI-powered extraction of all relevant evidence related to key actual/potential benefits and risks. Harmonization and clustering of relevant data points with reassessment of key benefits and risks.</div>
+        </div>
+        <div class="step-item fade-in fade-in-delay-2">
+          <div class="step-number">5</div>
+          <div class="step-title">PICOS-Based Data Enrichment</div>
+          <div class="step-desc">Extraction of data points related to populations, interventions, comparators, and study characteristics. System of organ class and aspect assignment for risks and benefits, respectively.</div>
+        </div>
+        <div class="step-item fade-in fade-in-delay-3">
+          <div class="step-number">6</div>
+          <div class="step-title">Head-to-Head Product Profiling</div>
+          <div class="step-desc">Direct benchmark between pre-clinical molecule and authorized comparator with full source access. Generation of benefit-risk tree, table, and descriptive analysis with data visualizations.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STRATEGIC VALUE — 4 PILLARS ===== -->
+  <section class="section section-dark" id="value">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:52px;" class="fade-in">
+        <span class="section-label label-impact">Strategic Impact</span>
+        <h2 class="section-heading">Strategic Value Delivered</h2>
+      </div>
+      <div class="pillars-grid">
+        <div class="pillar-card fade-in">
+          <div class="pillar-icon pillar-icon-1">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <div class="pillar-title">Enhanced Decision Quality</div>
+          <ul class="pillar-bullets">
+            <li>More comprehensive risk identification for more informed decisions</li>
+            <li>Earlier visibility into potential safety concerns</li>
+            <li>Data-driven portfolio prioritization with full evidence traceability</li>
+          </ul>
+        </div>
+        <div class="pillar-card fade-in fade-in-delay-1">
+          <div class="pillar-icon pillar-icon-2">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00C896" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
+          </div>
+          <div class="pillar-title">Capacity Multiplication</div>
+          <ul class="pillar-bullets">
+            <li>From analyzing 2 molecules/year to 12+ molecules/year per team</li>
+            <li>Resource reallocation from data gathering to strategic analysis</li>
+            <li>Evaluate more pre-clinical or clinical opportunities without headcount increase</li>
+          </ul>
+        </div>
+        <div class="pillar-card fade-in fade-in-delay-2">
+          <div class="pillar-icon pillar-icon-3">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF9838" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <div class="pillar-title">Enhanced Monitoring Capacity</div>
+          <ul class="pillar-bullets">
+            <li>Complete clinical landscape analysis included in every assessment</li>
+            <li>Real-time market positioning insights</li>
+            <li>Competitor pipeline monitoring integrated into workflow</li>
+          </ul>
+        </div>
+        <div class="pillar-card fade-in fade-in-delay-3">
+          <div class="pillar-icon pillar-icon-4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#805AFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="pillar-title">Strengthened Clinical Development Planning</div>
+          <ul class="pillar-bullets">
+            <li>More comprehensive risk management plans</li>
+            <li>Less risk of uncertainties</li>
+            <li>Faster go/no-go decisions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VALIDATION ===== -->
+  <section class="section validation-section" id="validation">
+    <div class="container">
+      <div class="validation-inner fade-in">
+        <span class="section-label label-impact">Validation</span>
+        <h2 class="section-heading">Tested and Validated by Experts</h2>
+        <p class="section-text" style="margin: 0 auto;">
+          The project's unique validation approach provided objective proof of platform capabilities.
+        </p>
+        <ul class="validation-bullets">
+          <li>
+            <span class="validation-check">
+              <svg viewBox="0 0 14 14"><polyline points="2.5 7 5.5 10 11.5 4"/></svg>
+            </span>
+            Direct comparison with Sanofi's previously completed expert-led study
+          </li>
+          <li>
+            <span class="validation-check">
+              <svg viewBox="0 0 14 14"><polyline points="2.5 7 5.5 10 11.5 4"/></svg>
+            </span>
+            Evaluation by original study author for accuracy and completeness
+          </li>
+          <li>
+            <span class="validation-check">
+              <svg viewBox="0 0 14 14"><polyline points="2.5 7 5.5 10 11.5 4"/></svg>
+            </span>
+            Cross-functional review by Global BRA and AI expert teams
+          </li>
+          <li>
+            <span class="validation-check">
+              <svg viewBox="0 0 14 14"><polyline points="2.5 7 5.5 10 11.5 4"/></svg>
+            </span>
+            Quality control executed based on FDA's latest recommendations
+          </li>
+        </ul>
+        <p class="validation-closing">"Teams praised the quality and comprehensiveness of AI-generated insights."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIAL ===== -->
+  <section class="testimonial-section" id="testimonial">
+    <div class="container">
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-quote-mark">&ldquo;</div>
+        <p class="testimonial-text">
+          As BRA experts, we're naturally skeptical of automated approaches. But when we benchmarked the AI platform against our own completed study, the quality was undeniable. The outputs are rigorous, fully sourced, and actionable. This technology allows us to apply our expertise to more molecules in pre-clinical development&mdash;exactly where comprehensive risk assessment has the greatest impact.
+        </p>
+        <div class="testimonial-author">Senior BRA Expert</div>
+        <div class="testimonial-role">Sanofi Global Translational Medicine</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ROI SUMMARY ===== -->
+  <section class="section" id="roi">
+    <div class="container">
+      <div style="text-align:center;" class="fade-in">
+        <span class="section-label label-impact">ROI</span>
+        <h2 class="section-heading">Business Impact</h2>
+      </div>
+      <div class="roi-grid">
+        <div class="roi-card fade-in">
+          <div class="roi-icon roi-icon-1">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00C896" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="roi-title">80% Cost Reduction</div>
+          <div class="roi-desc">Per analysis vs. traditional methods</div>
+        </div>
+        <div class="roi-card fade-in fade-in-delay-1">
+          <div class="roi-icon roi-icon-2">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+          <div class="roi-title">Break Even After 3 Analyses</div>
+          <div class="roi-desc">Rapid return on investment</div>
+        </div>
+        <div class="roi-card fade-in fade-in-delay-2">
+          <div class="roi-icon roi-icon-3">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#805AFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="roi-title">Reduced Failure Risk</div>
+          <div class="roi-desc">Reduce late-stage clinical failures</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ARCASCIENCE + CTA ===== -->
+  <section class="section section-dark" id="cta">
+    <div class="container about-section">
+      <div class="fade-in">
+        <span class="section-label label-neutral">About ArcaScience</span>
+        <h2 class="section-heading">FDA-Quality Assessments.<br>Weeks, Not Months.</h2>
+        <p class="about-text">
+          ArcaScience is a Paris-based healthtech company specializing in AI-powered pharmaceutical intelligence. We created the first AI-assisted BRA platform fully compliant with CIOMS and ICH guidelines. With $10M in funding and clients including Sanofi, AstraZeneca, and Takeda, ArcaScience delivers FDA-quality benefit-risk assessments and clinical landscape studies in weeks instead of months.
+        </p>
+        <a href="mailto:contact@arcascience.com" class="cta-btn">
+          Request a Demo
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-text">&copy; 2025 ArcaScience. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // Scroll-based nav style
+    const nav = document.getElementById('nav');
+    function updateNav() {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }
+    window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav();
+
+    // Intersection Observer for fade-in animations
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          fadeObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: '0px 0px -40px 0px'
+    });
+    fadeEls.forEach(el => fadeObserver.observe(el));
+
+    // Count-up animation for stat numbers
+    function animateCountUp(el) {
+      const target = parseInt(el.dataset.target, 10);
+      const suffix = el.dataset.suffix || '';
+      const useSeparator = el.dataset.separator === 'true';
+      const duration = 2000;
+      const start = performance.now();
+
+      function tick(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        // Ease out cubic
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(eased * target);
+        const display = useSeparator ? current.toLocaleString() : current;
+        el.textContent = display + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    const countEls = document.querySelectorAll('.count-up');
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCountUp(entry.target);
+          countObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    countEls.forEach(el => countObserver.observe(el));
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
